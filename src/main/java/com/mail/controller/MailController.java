@@ -16,14 +16,12 @@ public class MailController {
     private MailService mailService;
 
     @PostMapping("/send")
-    public String sendMail(@RequestParam("toEmail") String[] toEmails,
-                           @RequestParam String subject,
-                           @RequestParam String attachmentPath) {
+    public String sendMail(@RequestParam("excelPath") String excelPath,@RequestParam("pdfPath") String pdfPath) {
         try {
-            mailService.sendMailWithAttachment(toEmails, subject, attachmentPath);
-            return " Mail sent successfully!";
-        } catch (MessagingException e) {
-            return " Error while sending mail: " + e.getMessage();
+            mailService.processExcelAndSendMail(excelPath, pdfPath);
+            return "Mail sent successfully!";
+        } catch (Exception e) {
+            return "Error while processing or sending mail: " + e.getMessage();
         }
     }
 }
